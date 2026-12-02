@@ -1,0 +1,35 @@
+{
+  "request_id": "schedule-catalog-demo",
+  "query": "neckloop",
+  "at": 1796100000,
+  "limit": 6,
+  "options": {
+    "minimum": 2,
+    "pickup_mode": "staffed",
+    "venue": "studio"
+  },
+  "schedule": {
+    "main_show": {
+      "id": "main",
+      "label": "正场",
+      "start_at": 1796100300,
+      "end_at": 1796109300
+    },
+    "encore": {
+      "id": "encore",
+      "label": "加演",
+      "status": "possible",
+      "start_at": 1796109300,
+      "end_at": null,
+      "horizon_seconds": 1200
+    },
+    "records": [
+      {
+        "at": 1796099900,
+        "received_at": 1796099970,
+        "source": "schedule-feed",
+        "note": "晚到排期：可能加演，结束时间未定；按 20 分钟规划余量核对"
+      }
+    ]
+  }
+}

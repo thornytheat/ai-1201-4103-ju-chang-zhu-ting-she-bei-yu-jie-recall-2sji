@@ -1,0 +1,128 @@
+{
+  "request_id": "routing-scenario-3-manual",
+  "query": "neckloop",
+  "at": 1796100000,
+  "limit": 10,
+  "options": {
+    "venue": "studio",
+    "minimum": 2,
+    "pickup_mode": "staffed"
+  },
+  "schedule": {
+    "main_show": {
+      "id": "main",
+      "label": "正场",
+      "start_at": 1796100180,
+      "end_at": 1796109180
+    },
+    "encore": {
+      "id": "encore",
+      "label": "加演",
+      "status": "possible",
+      "start_at": 1796109180,
+      "end_at": null,
+      "horizon_seconds": 1800
+    },
+    "records": [
+      {
+        "at": 1796099900,
+        "received_at": 1796099960,
+        "source": "schedule-feed",
+        "note": "晚到排期记录：可能加演，结束时间还没定"
+      }
+    ]
+  },
+  "settings": {
+    "venue_coverage": ["studio"],
+    "venue_default": "studio",
+    "measurement_units": ["units"],
+    "minimum_coverage": 0.5,
+    "recall_limit": 100,
+    "inspection_age": 1200,
+    "readiness_min": 25,
+    "readiness_max": 100,
+    "return_buffer": 300,
+    "encore_planning_seconds": 1800,
+    "plan_borrowing_sources": ["field-log", "publisher-register"],
+    "plan_borrowing_stations": ["loop_lending-office", "loop_lending-satellite"],
+    "receiver_pickup_need_aliases": {
+      "neckloop": "induction receiver"
+    },
+    "lend_handoff_directory": {
+      "stop-sale": {
+        "team": "无障碍前台",
+        "action": "设备已停借，不能借出，请转人工安排替代听辅设备。"
+      },
+      "insufficient-available-units": {
+        "team": "无障碍前台",
+        "action": "可借容量不够，请转人工核对库存并调拨。"
+      },
+      "default": {
+        "team": "无障碍前台",
+        "action": "无件可借，请转人工；库存数照旧，不做任何扣减。"
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "main-hall-stopped",
+      "area": "studio",
+      "assistive_channel_count": 4.0,
+      "battery_charge_pct": 100.0,
+      "collection_walk_seconds": 30.0,
+      "desk": "main-desk",
+      "dispatch_priority": 0.9,
+      "duration_charge_minutes": 300.0,
+      "fulfillment": "enabled",
+      "kit_life": "open",
+      "location": [110, 30],
+      "on_hand": 10,
+      "personal_audio_kit_facets": ["induction receiver", "accessible", "walk-up"],
+      "personal_audio_kit_group": "main-hall-series",
+      "personal_audio_kit_live_from": 1796013600,
+      "personal_audio_kit_live_until": 1796121600,
+      "personal_audio_kit_publisher": "operations",
+      "personal_audio_kit_terms": ["induction receiver", "neckloop"],
+      "pickup_counter": "field-log",
+      "pickup_modes": ["staffed", "locker"],
+      "plan_borrowing_batch": "routing-1",
+      "plan_borrowing_updated_at": 1796099920,
+      "quarantined": 0,
+      "receiver_standard": "loop_lending-office",
+      "receiver_title": "Induction Receiver · 主大厅满电但停借",
+      "reserved": 0,
+      "safe_until": 1796120000,
+      "stop_sale": true
+    },
+    {
+      "id": "side-encore-nocap",
+      "area": "studio",
+      "assistive_channel_count": 6.0,
+      "battery_charge_pct": 100.0,
+      "collection_walk_seconds": 600.0,
+      "desk": "side-hall-desk",
+      "dispatch_priority": 0.4,
+      "duration_charge_minutes": 300.0,
+      "fulfillment": "enabled",
+      "kit_life": "open",
+      "location": [300, 120],
+      "on_hand": 3,
+      "personal_audio_kit_facets": ["induction receiver", "accessible", "walk-up"],
+      "personal_audio_kit_group": "side-hall-backup",
+      "personal_audio_kit_live_from": 1796013600,
+      "personal_audio_kit_live_until": 1796121600,
+      "personal_audio_kit_publisher": "operations",
+      "personal_audio_kit_terms": ["induction receiver", "neckloop"],
+      "pickup_counter": "publisher-register",
+      "pickup_modes": ["staffed", "locker"],
+      "plan_borrowing_batch": "routing-2",
+      "plan_borrowing_updated_at": 1796099880,
+      "quarantined": 0,
+      "receiver_standard": "loop_lending-satellite",
+      "receiver_title": "Induction Receiver · 偏厅加演备机但可借容量为零",
+      "reserved": 3,
+      "safe_until": 1796120000,
+      "stop_sale": false
+    }
+  ]
+}
